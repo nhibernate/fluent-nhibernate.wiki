@@ -98,11 +98,11 @@ You need to have Fluent NHibernate already downloaded and compiled to follow thi
 
 For this example we're going to be mapping a simple domain for a retail company. The company has a couple of stores, each with products in (some products are in both stores, some are exclusive), and each with employees. In database terms, that's a <code>Store</code>, <code>Employee</code>, and <code>Product</code> table, with a many-to-many table between <code>Store</code> and <code>Product</code>.
 
-[[File:FirstProjectSchema.png]]
+![First project schema](FirstProjectSchema.png)
 
 First, create a console application and reference the <code>FluentNHibernate.dll</code> you built earlier, and whichever version of <code>NHibernate.dll</code> you built against (if you're unsure, just use the one that's output with <code>FluentNHibernate.dll</code>); also, because for this example we're going to be using a [SQLite](http://www.sqlite.org/) database, you'll need the [System.Data.SQLite](http://sourceforge.net/projects/sqlite-dotnet2) library which is distributed with Fluent NHibernate.
 
-[[File:FirstProjectLayout.png]]
+![First project layout](FirstProjectLayout.png)
 
 You can see the project structure that I used to the left. The <code>Entities</code> folder is for your actual domain objects, while the <code>Mappings</code> folder is where we're going to put your fluent mapping classes.
 
