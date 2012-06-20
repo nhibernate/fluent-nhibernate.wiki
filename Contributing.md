@@ -18,4 +18,4 @@ If you fail to do this correctly, you'll find that a diff of your changes will h
 
 6. Work with your local repository and push your changes to your GitHub fork when you are ready. Follow the linked guide (above) by Jason for more basics on how to use Git.
 
-7. When you are ready to send us your changes, hit the 'pull request' button on the GitHub page for your FNH fork. Enter a helpful message, make sure you've got paulbatum ticked (Paul is currently undertaking the 'patch manager' duties) and send it!
+7. When you are ready to send us your changes, hit the 'pull request' button on the GitHub page for your FNH fork. Enter a helpful message and send it!
