@@ -53,7 +53,7 @@ That's all you need for most situations. Fluent NHibernate knows what the return
     Map(x => x.FirstName)
       .Not.Nullable();
 
-> If you need to map private properties, you can explore your options [[fluent mapping private properties|here]].
+> If you need to map private properties, you can explore your options [[fluent mapping private properties|mapping-private-properties]].
 
 ## Access strategies
 
