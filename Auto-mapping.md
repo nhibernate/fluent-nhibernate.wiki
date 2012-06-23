@@ -22,7 +22,7 @@ Given the following clichéd store domain:
     public class Shelf
     {
       public virtual int Id { get;  set; }
-      public virtual IList<Product> Products { get; private set; }
+      public virtual IList<Product> Products { get; set; }
       
       public Shelf()
       {
@@ -114,7 +114,7 @@ We want to map that to the following model:
 
     public class Person
     {
-      public virtual int Id { get; private set; }
+      public virtual int Id { get; set; }
       public virtual string Name { get; set; }
       public virtual Address Address { get; set; }
     }
@@ -163,15 +163,15 @@ Using the following entities:
 
     public class Product  
     {  
-      public int Id { get; private set; }  
+      public int Id { get; set; }  
       public virtual string Name { get; set; }  
       public virtual decimal Price { get; set; }  
     }  
 
     public class Shelf  
     {  
-      public virtual int Id { get; private set; }  
-      public virtual IList<Product> Products { get; private set; }  
+      public virtual int Id { get; set; }  
+      public virtual IList<Product> Products { get; set; }  
       
       public Shelf()
       {
