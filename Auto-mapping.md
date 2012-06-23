@@ -14,14 +14,14 @@ Given the following clichéd store domain:
 
     public class Product
     {
-      public virtual int Id { get; private set; }
+      public virtual int Id { get; set; }
       public virtual string Name { get; set; }
       public virtual decimal Price { get; set; }
     }
 
     public class Shelf
     {
-      public virtual int Id { get; private set; }
+      public virtual int Id { get;  set; }
       public virtual IList<Product> Products { get; private set; }
       
       public Shelf()
