@@ -179,7 +179,7 @@ HasOne is usually reserved for a special case. Generally, you'd use a [[#Referen
 
 Any mappings are another special case, and you really only should use them if you know what you're doing. To quote the [NHibernate documentation](http://www.nhforge.org/doc/nh/en/index.html#mapping-types-anymapping):
 
-> The <code><any></code> mapping element defines a polymorphic association to classes from multiple tables. This type of mapping always requires more than one column. The first column holds the type of the associated entity. The remaining columns hold the identifier. It is impossible to specify a foreign key constraint for this kind of association, so this is most certainly not meant as the usual way of mapping (polymorphic) associations. You should use this only in very special cases (eg. audit logs, user session data, etc).
+> The <code>&lt;any&gt;</code> mapping element defines a polymorphic association to classes from multiple tables. This type of mapping always requires more than one column. The first column holds the type of the associated entity. The remaining columns hold the identifier. It is impossible to specify a foreign key constraint for this kind of association, so this is most certainly not meant as the usual way of mapping (polymorphic) associations. You should use this only in very special cases (eg. audit logs, user session data, etc).
 
 There are three things you need to provide to be able to map using an Any:
 
