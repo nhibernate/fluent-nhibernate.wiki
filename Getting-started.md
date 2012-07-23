@@ -91,7 +91,7 @@ Once you've got a copy on your local machine, there are two ways you can do a bu
 Now that you've got Fluent NHibernate built, you just need to reference the `FluentNHibernate.dll` assembly in your project.
 
 
-# <a id="yourfirstproject"></a>Your first project
+# <a name="yourfirstproject">Your first project</a>
 
 > All the source can be found in the main Fluent NHibernate solution, in the [Example.FirstProject](http://github.com/jagregory/fluent-nhibernate/tree/master/src/Examples.FirstProject) project.
 
