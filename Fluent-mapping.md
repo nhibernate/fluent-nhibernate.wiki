@@ -1,6 +1,6 @@
 Fluent mapping is the namesake mapping style that Fluent NHibernate uses. It's a [fluent interface](http://martinfowler.com/bliki/FluentInterface.html) that allows you to map your entities completely in code, with all the compile-time safety and refactorability that brings.
 
-The [[getting started guide|getting started]] has a good introduction to mapping with the fluent interface, and the detail provided here builds upon that introduction. 
+The [[getting started guide|getting started]] has a good introduction to mapping with the fluent interface, and the detail provided here builds upon that introduction.
 
 # ClassMap
 
@@ -15,7 +15,7 @@ The [[getting started guide|getting started]] has a good introduction to mapping
 
 You map your entities' properties inside the constructor.
 
-> **'Syntax note:**' Every mapping inside a <code>ClassMap<T></code> is built using lambda expressions, which allow us to reference the properties on your entities without sacrificing compile-time safety. The lambdas typically take the form of <code>x => x.Property</code>. The <code>x</code> on the left is the parameter declaration, which will implicitly be of the same type as the entity being mapped, while the <code>x.Property</code> is accessing a property on your entity (coincidently called "Property" in this case). You'll quickly get used to these lambdas, as they're used **everywhere** in Fluent NHibernate.
+> **'Syntax note:**' Every mapping inside a <code>ClassMap<T></code> is built using lambda expressions, which allow us to reference the properties on your entities without sacrificing compile-time safety. The lambdas typically take the form of <code>x => x.Property</code>. The <code>x</code> on the left is the parameter declaration, which will implicitly be of the same type as the entity being mapped, while the <code>x.Property</code> is accessing a property on your entity (coincidentally called "Property" in this case). You'll quickly get used to these lambdas, as they're used **everywhere** in Fluent NHibernate.
 
 Once you've declared your <code>ClassMap<T></code> you're going to need to map the properties on your entity. There are several methods available that map your properties in different ways, and each one of those is a [chainable method](http://martinfowler.com/dslwip/MethodChaining.html) that you can use to customise the individual mapping.
 
@@ -62,18 +62,18 @@ Access strategies are NHibernate's way of knowing how to get or set the values i
 For example, private field via public property:
 
       private string name;
-      
+
       public string Name
       {
         get { return name; }
       }
-      
+
       Map(x => x.Name); // access="nosetter.lowercase"
 
 For example, read-only auto-property:
 
     public string Name { get; private set; }
-    
+
     Map(x => x.Name); // access="backfield"
 
 # Relationships
@@ -84,7 +84,7 @@ Except in the most basic of scenarios, you'll need to map relationships among en
 
 References is for creating many-to-one relationships between two entities, and is applied on the "many side." You're **referencing** a single other entity, so you use the <code>References</code> method. [[#HasMany / one-to-many|HasMany]] is the "other side" of the References relationship, and gets applied on the "one side."
 
-Let's map a relationship between a book and it's author. 
+Let's map a relationship between a book and it's author.
 
     public class Book
     {
@@ -104,7 +104,7 @@ To create the references relationship in your <code>Book</code> [[#ClassMap|mapp
 
     References(x => x.Author);
 
-That's it, you've now created a references relationship between <code>Book</code> and <code>Author</code>. The foreign-key is assumed to be named <code>Author_id</code> in your book table, unless you have a different [[Conventions|Convention]] in place or override the name by using the <code>Column</code> method.
+That's it, you've now created a references relationship between <code>Book</code> and <code>Author</code>. The foreign-key is assumed to be named <code>Author_id</code> in your book table, unless you have a different [[Conventions]] in place or override the name by using the <code>Column</code> method.
 
 As with all other fluent mappings, you can chain calls to customise the reference relationship. For example if you wanted to specify the cascade strategy you'd use the <code>Cascade</code> property.
 
@@ -125,9 +125,9 @@ We use the <code>HasMany</code> method in the <code>AuthorMap</code> constructor
 
     HasMany(x => x.Books);
 
-As with References, the foreign-key defaults to <code>Author_id</code>, and you can override it with the <code>KeyColumn</code> method or change the default behaviour with a [[Conventions|Convention]]. 
+As with References, the foreign-key defaults to <code>Author_id</code>, and you can override it with the <code>KeyColumn</code> method or change the default behaviour with a [[Conventions]].
 
-There are a few different types of collections you can use, and they're all available under the <code>HasMany</code> call. 
+There are a few different types of collections you can use, and they're all available under the <code>HasMany</code> call.
 
 ### Collection types
 
@@ -167,7 +167,7 @@ HasManyToMany works exactly the same as [[#HasMany / one-to-many|HasMany]], exce
 
     HasManyToMany(x => x.Books);
 
-There are a few different types of collections you can use, and they're all available under the HasManyToMany call. 
+There are a few different types of collections you can use, and they're all available under the HasManyToMany call.
 
 ## HasOne / one-to-one
 
@@ -184,7 +184,7 @@ Any mappings are another special case, and you really only should use them if yo
 There are three things you need to provide to be able to map using an Any:
 
   * A column that holds the type of the entity,
-  * At **least** one column holding the identifier value, and 
+  * At **least** one column holding the identifier value, and
   * A type for the identifier itself.
 
 You can specify these using the <code>EntityTypeColumn</code>, <code>EntityIdentifierColumn</code>, and <code>IdentityType</code> methods respectively.
@@ -305,12 +305,12 @@ This would create WorkStreet, WorkCity, WorkPostCode columns.
 
 Subclasses work in a very similar way to [[#ClassMap|ClassMaps]], in that you create a derived class into which you put your mappings, but here you use <code>SubclassMap</code> instead of <code>ClassMap</code>.
 
-There are two strategies for mapping inheritance hierarchies in Fluent NHibernate: table-per-class-hierarchy and table-per-subclass, the former being a subclass and the latter a joined-subclass. This means that you can define one table to hold all subclasses (with 1 or more columns used to identify the specific type for each row), or you can define separate tables for each subclass.  
+There are two strategies for mapping inheritance hierarchies in Fluent NHibernate: table-per-class-hierarchy and table-per-subclass, the former being a subclass and the latter a joined-subclass. This means that you can define one table to hold all subclasses (with 1 or more columns used to identify the specific type for each row), or you can define separate tables for each subclass.
 
 > **'Note:**' For multiple discriminator columns use a <code>DiscriminateSubClassesOnColumn("").Formula([insert custom sql here]) </code>
 
     DiscriminateSubClassesOnColumn("")
-      .Formula("case when discriminatorColumnName = ** then 1 else 2 end") 
+      .Formula("case when discriminatorColumnName = ** then 1 else 2 end")
 
 Table-per-subclass is the default mapping for subclasses, so unless you say otherwise you'll have a separate table for each subclass. The parent mapping dictates what the subclass mapping strategy will be, by either specifying or not specifying a discriminator (discriminators are required for table-per-class-hierarchy).
 
