@@ -1,6 +1,6 @@
 Fluent NHibernate has a concept called Auto Mapping, which is a mechanism for automatically mapping all your entities based on a set of conventions.
 
-Auto mapping utilises the principle of [http://en.wikipedia.org/wiki/Convention_over_Configuration convention over configuration]. Using this principle, the auto mapper inspects your entities and makes assumptions of what particular properties should be. Perhaps you have a property with the name of Id and type of `int`, the auto mapping will decide that this is an auto-incrementing primary key.
+Auto mapping utilises the principle of [convention over configuration](http://en.wikipedia.org/wiki/Convention_over_Configuration). Using this principle, the auto mapper inspects your entities and makes assumptions of what particular properties should be. Perhaps you have a property with the name of Id and type of `int`, the auto mapping will decide that this is an auto-incrementing primary key.
 
 By using the auto mappings, you can map your entire domain with very little code, and certainly no XML. There are still scenarios where it may not be suitable to use the auto mapping, at which point it would be more appropriate to use the [[Fluent mapping|ClassMap based fluent mappings]]; however, for most greenfield applications (and quite a few brownfield ones too) auto mapping will be more than capable.
 
