@@ -69,9 +69,11 @@ Here's a simple example so you know what you're getting into.
 # Installation
 ## Binaries
 
-We produce binaries of our source-tree and compiled assemblies every time anyone commits. These are recommended if you're unable to use Git or Subversion
+Each release is made available on NuGet, and you should use that if at all possible. See: [Fluent NHibernate NuGet package](http://nuget.org/packages/FluentNHibernate).
 
-> Git and Subversion repository information and downloads list is available on the [main downloads page](http://fluentnhibernate.org/downloads), and will be updated whenever new releases are available.
+    PM> Install-Package FluentNHibernate
+
+Binaries are also available for a short period from our CI server, [teamcity.codebetter.com](http://teamcity.codebetter.com/viewType.html?buildTypeId=bt9&tab=buildTypeStatusDiv), one for each successful build.
 
 ## Getting the source
 
