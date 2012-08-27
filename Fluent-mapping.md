@@ -84,7 +84,7 @@ Except in the most basic of scenarios, you'll need to map relationships among en
 
 References is for creating many-to-one relationships between two entities, and is applied on the "many side." You're **referencing** a single other entity, so you use the <code>References</code> method. [[#HasMany / one-to-many|HasMany]] is the "other side" of the References relationship, and gets applied on the "one side."
 
-Let's map a relationship between a book and it's author.
+Let's map a relationship between a book and its author.
 
     public class Book
     {
