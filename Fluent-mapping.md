@@ -171,7 +171,7 @@ There are a few different types of collections you can use, and they're all avai
 
 ## HasOne / one-to-one
 
-HasOne is usually reserved for a special case. Generally, you'd use a [[#References / many-to-one|References]] relationship in most situations (see: [I think you mean a many-to-one](http://blog.jagregory.com/2009/01/27/i-think-you-mean-a-many-to-one-sir/)). If you really do want a one-to-one, then you can use the <code>HasOne</code> method.
+HasOne is usually reserved for a special case. Generally, you'd use a [[#References / many-to-one|References]] relationship in most situations (see: [I think you mean a many-to-one](http://www.jagregory.com/writings/i-think-you-mean-a-many-to-one-sir/)). If you really do want a one-to-one, then you can use the <code>HasOne</code> method.
 
     HasOne(x => x.Cover);
 
