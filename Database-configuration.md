@@ -7,17 +7,20 @@ All of the following examples are best used when placed inside the Database call
       .Mappings(...)
       .BuildSessionFactory();
 
-NHibernate has a provider and driver design for it's database interaction, these drivers handle the various different peculiarities of each database and allow NHibernate to remain agnostic; however, it does mean you need to pick the right ones for your application. This is where Fluent NHibernate comes in, we currently provide six of the most popular database providers, and wrap them up in a nice, easy to use, API.
+NHibernate has a provider and driver design for its database interaction, these drivers handle the various different peculiarities of each database and allow NHibernate to remain agnostic; however, it does mean you need to pick the right ones for your application. This is where Fluent NHibernate comes in.  We currently provide six of the most popular database providers and wrap them up in a nice, easy to use API.
 
-All the database providers are located in the <code>FluentNHibernate.Cfg.Db</code> namespace, and are reasonably discoverable. Each configuration starts with a static property that specifies which version you want to use, if there's only one available then you should use the `Standard` property.
+The base configurations for all supported database providers are located in the <code>FluentNHibernate.Cfg.Db</code> namespace and are reasonably discoverable. For each provider, there exists a distinct `*Configuration` class (derived from `PersistenceConfiguration`) in this namespace.  Each of these classes contains one or more version-specific persistence configurations (as static properties).  You should select one of these version-specific configurations on which to base your database configuration.  If there's only one available then you should use the `Standard` property.
 
-For example, if you're using MS SQL Server 2005, then you should use <code>MsSqlConfiguration.MsSql2005</code> to begin your configuration, alternatively if you're using [SQLite](http://www.sqlite.org) you can use <code>SQLiteConfiguration.Standard</code>.
+For example, if you're using MS SQL Server 2005, then your database configuration should begin with <code>MsSqlConfiguration.MsSql2005</code>.  Alternatively if you're using [SQLite](http://www.sqlite.org) you should use <code>SQLiteConfiguration.Standard</code>.
 
-Each configuration instance has several options available on it, some which are shared across all providers, and others that are specific to a version or database.
+Each configuration instance has several options available on it, some of which are shared across all providers and others that are specific to a particular version or database.
 
-The most common thing you'll need to set is the connection string for the database. There are several available options for setting your connection string; if you've got it in a string you can supply that, you can have it read from an <code>appSetting</code> or a <code>connectionString</code> from the App.config, or you can build it up yourself.
+The most common thing you'll need to set is the connection string for the database.  The `ConnectionString` method on each persistence configuration will accept a connection string in the familiar raw string format.  But your options don't stop there; the `ConnectionString` method also accepts a provider-specific connection string builder lambda expression supporting several other options:
+* Have it set from a `connectionStrings` entry in your app's config file.
+* Have it set from an `appSettings` entry in your app's config file.
+* Build it up yourself using the fluent API.
 
-The ConnectionString property on the configurations takes a lambda that alters the conection string, or a string if you're just providing a pre-prepared connection string, here are some examples:
+Here are some examples:
 
     // raw string
     MsSqlConfiguration.MsSql2005
@@ -41,16 +44,7 @@ The ConnectionString property on the configurations takes a lambda that alters t
         .Username("jamesGregory")
         .Password("password1"));
 
-Similar to ConnectionString is Cache which, as the name suggests, configures NHibernate's cache. It's fairly self explanatory again, so I'll just show a simple example.
-
-    MsSqlConfiguration.MsSql2005
-      .Cache(c => c
-        .UseQueryCache()
-        .UseMinimalPuts());
-
-This example sets the NHibernate <code>cache.use_query_cache</code> and <code>cache.use_minimal_puts</code> properties to <code>true</code>.
-
-There are several other methods available in addition to ConnectionString and Cache, but they're all self explanatory. Here's an example of a couple of calls:
+There are several other methods available in addition to `ConnectionString`, but they're all self explanatory. Here's an example of a couple of calls:
 
     MsSqlConfiguration.MsSql2005
       .UseOuterJoin()
@@ -72,9 +66,6 @@ Here's an example of a complete MS SQL 2005 configuration:
     MsSqlConfiguration.MsSql2005
       .ConnectionString(c => c
         .FromAppSetting("connectionString"))
-      .Cache(c => c
-        .UseQueryCache()
-        .ProviderClass<HashtableCacheProvider>())
       .ShowSql();
     
 When using the fluent configuration API, you would combine it like so:
@@ -83,15 +74,12 @@ When using the fluent configuration API, you would combine it like so:
       .Database(MsSqlConfiguration.MsSql2005
         .ConnectionString(c => c
           .FromAppSetting("connectionString"))
-        .Cache(c => c
-          .UseQueryCache()
-          .ProviderClass<HashtableCacheProvider>())
         .ShowSql())
       .Mappings(m => m
         .FluentMappings.AddFromAssemblyOf<Entity>())
       .BuildSessionFactory();
 
-However, if you're not using the FluentConfiguration api, then you can call either ConfigureProperties with an NHibernate Configuration instance, or ToProperties to create an <code>IDictionary<string, string></code> of the properties.
+However, if you're not using the FluentConfiguration API, then you can either call `ConfigureProperties` with an NHibernate Configuration instance, or call `ToProperties` to create an <code>IDictionary<string, string></code> of the properties.
 
 # Some shortcuts
 
@@ -119,7 +107,7 @@ Then, add a normal connection string in the web.config of your application:
 
 Note that the `|DataDirectory|` keyword neatly maps to `'~/App_Data/'` for web applications.
 
-Create a class in your base project (really anywhere but that's the best place for it, it's nice to keep your web project clean for mostly GUI related stuff) containing the following code:
+Create a class in your base project -- really anywhere will do, but that's the best place for it; it's nice to keep your web project clean for mostly GUI related stuff -- containing the following code:
 
     public static class MySQLiteSessionFactory
     {
