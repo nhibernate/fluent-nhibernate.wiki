@@ -299,7 +299,7 @@ To supply a prefix, chain a call to <code>ColumnPrefix</code> from your <code>Co
 
 This would create WorkStreet, WorkCity, WorkPostCode columns.
 
-# Subclasses
+<h1 id="subclasses">Subclasses</h1>
 
 > Note: SubclassMap's are incompatible with the automapper. If you're using the automapper, your SubclassMap's will be ignored. See [[Auto mapping#Inheritance|automapping inheritance]] for guidance on dealing with subclasses with the automapper.
 
