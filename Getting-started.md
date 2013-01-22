@@ -117,7 +117,7 @@ Now that we've got our project setup, let's start by creating our entities. We'v
 
     public class Employee
     {
-      public virtual int Id { get; private set; }
+      public virtual int Id { get; protected set; }
       public virtual string FirstName { get; set; }
       public virtual string LastName { get; set; }
       public virtual Store Store { get; set; }
@@ -129,10 +129,10 @@ There's two things that may stand out to you if you're unfamiliar with NHibernat
 
     public class Product
     {
-      public virtual int Id { get; private set; }
+      public virtual int Id { get; protected set; }
       public virtual string Name { get; set; }
       public virtual double Price { get; set; }
-      public virtual IList<Store> StoresStockedIn { get; private set; }
+      public virtual IList<Store> StoresStockedIn { get; protected set; }
     
       public Product()
       {
@@ -144,7 +144,7 @@ There's two things that may stand out to you if you're unfamiliar with NHibernat
 
     public class Store
     {
-      public virtual int Id { get; private set; }
+      public virtual int Id { get; protected set; }
       public virtual string Name { get; set; }
       public virtual IList<Product> Products { get; set; }
       public virtual IList<Employee> Staff { get; set; }
