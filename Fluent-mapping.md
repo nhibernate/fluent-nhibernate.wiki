@@ -175,6 +175,10 @@ HasOne is usually reserved for a special case. Generally, you'd use a [[#Referen
 
     HasOne(x => x.Cover);
 
+To specify the foreign key, you can use the <code>PropertyRef()</code> method. Additionally, if you are using <code>References()</code> to specify the bi-directional relationship on the other end of the relationship, be sure to use the <code>.Unique()</code> mapping modifier to effectively specify that this is a one-to-one relationship. In the example below, we are mapping the relationship between a Car entity and a SteeringWheel entity. For our business rules, a Car will only ever have one SteeringWheel so we would map it like so:
+
+    HasOne(car => car.SteeringWheel ).PropertyRef( steeringWheel => steeringWheel.Car );
+
 ## Any
 
 Any mappings are another special case, and you really only should use them if you know what you're doing. To quote the [NHibernate documentation](http://www.nhforge.org/doc/nh/en/index.html#mapping-types-anymapping):
