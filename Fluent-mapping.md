@@ -175,7 +175,7 @@ HasOne is usually reserved for a special case. Generally, you'd use a [[#Referen
 
     HasOne(x => x.Cover);
 
-To specify the foreign key, you can use the <code>PropertyRef()</code> method. Additionally, if you are using <code>References()</code> to specify the bi-directional relationship on the other end of the relationship, be sure to use the <code>.Unique()</code> mapping modifier to effectively specify that this is a one-to-one relationship. In the example below, we are mapping the relationship between a Car entity and a SteeringWheel entity. For our business rules, a Car will only ever have one SteeringWheel so we would map it like so:
+To specify the foreign key, you can use the <code>PropertyRef()</code> method. Additionally, if you are using <code>References()</code> to specify the bi-directional relationship on the other end of the relationship, be sure to use the <code>.Unique()</code> mapping modifier to effectively specify that this is a one-to-one relationship. For an additional example, (see:[FluentNHibernate Mappings: One-To-One](http://codeinsanity.com/archive/2009/05/14/fluentnhibernate-mappings-one-to-one.aspx)) In the example below, we are mapping the relationship between a Car entity and a SteeringWheel entity. For our business rules, a Car will only ever have one SteeringWheel so we would map it like so:
 
     HasOne(car => car.SteeringWheel ).PropertyRef( steeringWheel => steeringWheel.Car );
 
