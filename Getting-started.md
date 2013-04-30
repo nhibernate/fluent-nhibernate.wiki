@@ -1,5 +1,5 @@
 # Fluent NHibernate in a Nutshell
-
+--------------------------------
 Fluent NHibernate offers an alternative to NHibernate's standard XML mapping files. Rather than writing XML documents (.hbm.xml files), Fluent NHibernate lets you write mappings in strongly typed C# code. This allows for easy refactoring, improved readability and more concise code. 
 
 Fluent NHibernate also has several other tools, including:
