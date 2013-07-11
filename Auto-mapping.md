@@ -2,7 +2,7 @@ Fluent NHibernate has a concept called Auto Mapping, which is a mechanism for au
 
 Auto mapping utilises the principle of [convention over configuration](http://en.wikipedia.org/wiki/Convention_over_Configuration). Using this principle, the auto mapper inspects your entities and makes assumptions of what particular properties should be. Perhaps you have a property with the name of Id and type of `int`, the auto mapping will decide that this is an auto-incrementing primary key.
 
-By using the auto mappings, you can map your entire domain with very little code, and certainly no XML. There are still scenarios where it may not be suitable to use the auto mapping, at which point it would be more appropriate to use the [[Fluent mapping|ClassMap based fluent mappings]]; however, for most greenfield applications (and quite a few brownfield ones too) auto mapping will be more than capable.
+By using the auto mappings, you can map your entire domain with very little code, and certainly no XML. There are still scenarios where it may not be suitable to use the auto mapping, at which point it would be more appropriate to use the [[Fluent mapping|Fluent-mapping]]; however, for most greenfield applications (and quite a few brownfield ones too) auto mapping will be more than capable.
 
 # Getting started
 
@@ -287,7 +287,7 @@ The `Override` method takes a generic parameter that's the entity you want to cu
 
 In the example above we're setting `Cascade.All` on the HasMany of Products for the entity Shelf.
 
-You can do this for as many types as you need in your domain; however, baring in mind readability, it may sometimes be more appropriate to use an or map entities explicitly using the [[fluent mapping]]s if you find yourself overriding a lot of conventions. 
+You can do this for as many types as you need in your domain; however, bearing in mind readability, it may sometimes be more appropriate to use an or map entities explicitly using the [[fluent mapping]]s if you find yourself overriding a lot of conventions. 
 
 ## Overrides
 
