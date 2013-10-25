@@ -33,9 +33,9 @@ Our final option is different to the previous two, in that it utilises an expres
 
 ## Nested expression exposition class
 
-    public class Produc
+    public class Product
     {
-      private int Id { get; set; 
+      private int Id { get; set; }
       
       public static class Expressions  
       {
