@@ -189,7 +189,7 @@ In the example below, we are mapping the relationship between a Car entity and a
 			Map( x => x.Name );
 			Map( x => x.Year );
 
-			HasOne( x => x.SteeringWheel ).PropertyRef( x => x.SteeringWheel );
+			HasOne( x => x.SteeringWheel ).PropertyRef( x => x.Car);
 		}
 	}
 
