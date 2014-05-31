@@ -125,7 +125,7 @@ Now that we've got our project setup, let's start by creating our entities. We'v
 
 Our <code>Employee</code> entity has an <code>Id</code>, the person's name (split over <code>FirstName</code> and <code>LastName</code>), and finally a reference to the <code>Store</code> that they work in.
 
-There's two things that may stand out to you if you're unfamiliar with NHibernate. Firstly, the <code>Id</code> property has a private setter, this is because it's only NHibernate that should be setting the value of that <code>Id</code>. Secondly, all the properties are marked <code>virtual</code>; this is because NHibernate creates "proxies" of your entities at run time to allow for lazy loading, and for it to do that it needs to be able to override the properties.
+There's two things that may stand out to you if you're unfamiliar with NHibernate. Firstly, the <code>Id</code> property has a protected setter, this is because it's only NHibernate that should be setting the value of that <code>Id</code>. Secondly, all the properties are marked <code>virtual</code>; this is because NHibernate creates "proxies" of your entities at run time to allow for lazy loading, and for it to do that it needs to be able to override the properties.
 
     public class Product
     {
@@ -140,7 +140,7 @@ There's two things that may stand out to you if you're unfamiliar with NHibernat
       }
     }
 
-<code>Product</code> has an <code>Id</code>, it's <code>Name</code>, <code>Price</code>, and a collection of <code>Store</code>s that stock it.
+<code>Product</code> has an <code>Id</code>, its <code>Name</code>, <code>Price</code>, and a collection of <code>Store</code>s that stock it.
 
     public class Store
     {
