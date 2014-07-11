@@ -90,6 +90,38 @@ Again using the scope trick, you can wrap your mapping inside your entity. This 
   * Modification to entities required
   * Mapping nested in entity, so can't be separated across assemblies/namespaces
 
+## Use Internals
+
+    public class Product  
+    {  
+      protected internal virtual int Id { get; set; }
+    }
+
+Within the AssemblyInfo.cs for your Model project add the following
+
+    [assembly: InternalsVisibleTo("Project.With.Mapping")]
+
+Allowing you to write your map normally
+
+    public ProductMap : ClassMap<Product>
+    {
+      public ProductMap()
+      {
+        Id(x => x.Id);
+      }  
+    }
+
+This allows you to use the expressions as normal, without having to do any expression tricks; while still allowing you you to keep your maps in a separate project.
+
+### Pros
+
+  * Refactoring friendly
+  * Can use normal expressions
+
+### Cons
+
+  * Requires modification to AssemblyInfo.cs
+
 You have the power, now pick the one that suits you best. Compile time safety, or entity purity? You're now free to make the decision, instead of us.
 
 I don't think anyone on the Fluent NHibernate team is particularly happy with that we have to write these hacks, but we're doing the best with what we've got. We all have different preferences, but at least there's something for everyone now.
