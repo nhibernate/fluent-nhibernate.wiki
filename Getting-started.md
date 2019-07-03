@@ -29,42 +29,47 @@ Here's a simple example so you know what you're getting into.
 
 ## Traditional HBM XML mapping
 
-    <?xml version="1.0" encoding="utf-8" ?>  
-    <hibernate-mapping xmlns="urn:nhibernate-mapping-2.2"  
-      namespace="QuickStart" assembly="QuickStart">  
-      
-      <class name="Cat" table="Cat">  
-        <id name="Id">  
-          <generator class="identity" />  
-        </id>  
-      
-        <property name="Name">  
-          <column name="Name" length="16" not-null="true" />  
-        </property>  
-        <property name="Sex" />  
-        <many-to-one name="Mate" />  
-        <bag name="Kittens">  
-          <key column="mother_id" />  
-          <one-to-many class="Cat" />  
-        </bag>  
-      </class>  
-    </hibernate-mapping> 
+```xml
+<?xml version="1.0" encoding="utf-8" ?>  
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2"  
+  namespace="QuickStart" assembly="QuickStart">  
+  
+  <class name="Cat" table="Cat">  
+	<id name="Id">  
+	  <generator class="identity" />  
+	</id>  
+  
+	<property name="Name">  
+	  <column name="Name" length="16" not-null="true" />  
+	</property>  
+	<property name="Sex" />  
+	<many-to-one name="Mate" />  
+	<bag name="Kittens">  
+	  <key column="mother_id" />  
+	  <one-to-many class="Cat" />  
+	</bag>  
+  </class>  
+</hibernate-mapping> 
+```
 
 ## Fluent NHibernate equivalent
 
-    public class CatMap : ClassMap<Cat>
-    {
-      public CatMap()
-      {
-        Id(x => x.Id);
-        Map(x => x.Name)
-          .Length(16)
-          .Not.Nullable();
-        Map(x => x.Sex);
-        References(x => x.Mate);
-        HasMany(x => x.Kittens);
-      }
-    }
+
+```c#
+public class CatMap : ClassMap<Cat>
+{
+  public CatMap()
+  {
+	Id(x => x.Id);
+	Map(x => x.Name)
+	  .Length(16)
+	  .Not.Nullable();
+	Map(x => x.Sex);
+	References(x => x.Mate);
+	HasMany(x => x.Kittens);
+  }
+}
+```
 
 # Installation
 ## Binaries
@@ -115,58 +120,64 @@ For the rest of this guide I'm going to assume you've used the same structure.
 
 Now that we've got our project setup, let's start by creating our entities. We've got three tables we need to map (we're ignoring the many-to-many join table right now), so that's one entity per table. Create the following classes in your <code>Entities</code> folder.
 
-    public class Employee
-    {
-      public virtual int Id { get; protected set; }
-      public virtual string FirstName { get; set; }
-      public virtual string LastName { get; set; }
-      public virtual Store Store { get; set; }
-    }
+```c#
+public class Employee
+{
+  public virtual int Id { get; protected set; }
+  public virtual string FirstName { get; set; }
+  public virtual string LastName { get; set; }
+  public virtual Store Store { get; set; }
+}
+```
 
 Our <code>Employee</code> entity has an <code>Id</code>, the person's name (split over <code>FirstName</code> and <code>LastName</code>), and finally a reference to the <code>Store</code> that they work in.
 
 There's two things that may stand out to you if you're unfamiliar with NHibernate. Firstly, the <code>Id</code> property has a protected setter, this is because it's only NHibernate that should be setting the value of that <code>Id</code>. Secondly, all the properties are marked <code>virtual</code>; this is because NHibernate creates "proxies" of your entities at run time to allow for lazy loading, and for it to do that it needs to be able to override the properties.
 
-    public class Product
-    {
-      public virtual int Id { get; protected set; }
-      public virtual string Name { get; set; }
-      public virtual double Price { get; set; }
-      public virtual IList<Store> StoresStockedIn { get; protected set; }
-    
-      public Product()
-      {
-        StoresStockedIn = new List<Store>();
-      }
-    }
+```c#
+public class Product
+{
+  public virtual int Id { get; protected set; }
+  public virtual string Name { get; set; }
+  public virtual double Price { get; set; }
+  public virtual IList<Store> StoresStockedIn { get; protected set; }
+
+  public Product()
+  {
+	StoresStockedIn = new List<Store>();
+  }
+}
+```
 
 <code>Product</code> has an <code>Id</code>, its <code>Name</code>, <code>Price</code>, and a collection of <code>Store</code>s that stock it.
 
-    public class Store
-    {
-      public virtual int Id { get; protected set; }
-      public virtual string Name { get; set; }
-      public virtual IList<Product> Products { get; set; }
-      public virtual IList<Employee> Staff { get; set; }
-    
-      public Store()
-      {
-        Products = new List<Product>();
-        Staff = new List<Employee>();
-      }
-    
-      public virtual void AddProduct(Product product)
-      {
-        product.StoresStockedIn.Add(this);
-        Products.Add(product);
-      }
-    
-      public virtual void AddEmployee(Employee employee)
-      {
-        employee.Store = this;
-        Staff.Add(employee);
-      }
-    }
+```c#
+public class Store
+{
+  public virtual int Id { get; protected set; }
+  public virtual string Name { get; set; }
+  public virtual IList<Product> Products { get; set; }
+  public virtual IList<Employee> Staff { get; set; }
+
+  public Store()
+  {
+	Products = new List<Product>();
+	Staff = new List<Employee>();
+  }
+
+  public virtual void AddProduct(Product product)
+  {
+	product.StoresStockedIn.Add(this);
+	Products.Add(product);
+  }
+
+  public virtual void AddEmployee(Employee employee)
+  {
+	employee.Store = this;
+	Staff.Add(employee);
+  }
+}
+``` 
 
 Finally, we've got our <code>Store</code> entity. This has an <code>Id</code> and a <code>Name</code>, along with a collection of <code>Product</code>s that are stocked in it, as well as a collection of <code>Employee</code>s (in the <code>Staff</code> list)  that work there. This entity has a little bit of logic in it to make our code simpler, that's the <code>AddProduct</code> and <code>AddEmployee</code> methods; these methods are used to add items into the collections, and setup the other side of the relationships.
 
@@ -178,20 +189,24 @@ Now that we've got our entities created, it's time to map them using Fluent NHib
 
 To map an entity, you have to create a dedicated mapping class (typically this follows the naming convention of \EntityNameMap), so we'll create an <code>EmployeeMap</code> class; these mapping classes have to derive from <code>ClassMap<T></code> where <code>T</code> is your entity.
 
-    public class EmployeeMap : ClassMap<Employee>
-    {
-      
-    }
+```c#
+public class EmployeeMap : ClassMap<Employee>
+{
+  
+}
+```
 
 The mappings themselves are done inside the constructor for <code>EmployeeMap</code>, so we need to add a constructor and write the mappings.
 
-    public class EmployeeMap : ClassMap<Employee>
-    {
-      public EmployeeMap()
-      {
-        Id(x => x.Id);
-      }
-    }
+```c#
+public class EmployeeMap : ClassMap<Employee>
+{
+  public EmployeeMap()
+  {
+    Id(x => x.Id);
+  }
+}
+```
 
 To start with we've mapped the <code>Id</code> column, and told Fluent NHibernate that it's actually an identifier. The <code>x</code> in this example is an instance of <code>Employee</code> that Fluent NHibernate uses to retrieve the property details from, so all you're really doing here is telling it which property you want your Id to be. Fluent NHibernate will see that your <code>Id</code> property has a type of <code>int</code>, and it'll automatically decide that it should be mapped as an auto-incrementing identity in the database - handy!
 
@@ -199,16 +214,18 @@ To start with we've mapped the <code>Id</code> column, and told Fluent NHibernat
 
 Let's map the rest of <code>Employee</code>.
 
-    public class EmployeeMap : ClassMap<Employee>
-    {
-      public EmployeeMap()
-      {
-        Id(x => x.Id);
-        Map(x => x.FirstName);
-        Map(x => x.LastName);
-        References(x => x.Store);
-      }
-    }
+```c#
+public class EmployeeMap : ClassMap<Employee>
+{
+  public EmployeeMap()
+  {
+	Id(x => x.Id);
+	Map(x => x.FirstName);
+	Map(x => x.LastName);
+	References(x => x.Store);
+  }
+}
+```
 
 There are a couple of new methods we've used there, <code>Map</code> and <code>References</code>; <code>Map</code> creates a mapping for a simple property, while <code>References</code> creates a many-to-one relationship between two entities. In this case we've mapped <code>FirstName</code> and <code>LastName</code> as simple properties, and created a many-to-one to <code>Store</code> (many <code>Employee</code>s to one <code>Store</code>) through the <code>Store</code> property.
 
@@ -216,20 +233,22 @@ There are a couple of new methods we've used there, <code>Map</code> and <code>R
 
 Let's carry on by mapping the <code>Store</code>.
 
-    public class StoreMap : ClassMap<Store>
-    {
-      public StoreMap()
-      {
-        Id(x => x.Id);
-        Map(x => x.Name);
-        HasMany(x => x.Staff)
-          .Inverse()
-          .Cascade.All();
-        HasManyToMany(x => x.Products)
-         .Cascade.All()
-         .Table("StoreProduct");
-      }
-    }
+```c#
+public class StoreMap : ClassMap<Store>
+{
+  public StoreMap()
+  {
+	Id(x => x.Id);
+	Map(x => x.Name);
+	HasMany(x => x.Staff)
+	  .Inverse()
+	  .Cascade.All();
+	HasManyToMany(x => x.Products)
+	 .Cascade.All()
+	 .Table("StoreProduct");
+  }
+}
+```
 
 Again, there's a couple of new calls here. If you remember back to <code>Employee</code>, we created a many-to-one relationship with <code>Store</code>, well now that we're mapping <code>Store</code> we can create the other side of that relationship. So <code>HasMany</code> is creating a one-to-many relationship with <code>Employee</code> (one <code>Store</code> to many <code>Employee</code>s), which is the other side of the <code>Employee.Store</code> relationship. The other new method is <code>HasManyToMany</code>, which creates a many-to-many relationship with <code>Product</code>.
 
@@ -245,19 +264,21 @@ You've also just got your first taste of the fluent interface Fluent NHibernate 
 
 Finally, let's map the <code>Product</code>.
 
-    public class ProductMap : ClassMap<Product>
-    {
-      public ProductMap()
-      {
-        Id(x => x.Id);
-        Map(x => x.Name);
-        Map(x => x.Price);
-        HasManyToMany(x => x.StoresStockedIn)
-          .Cascade.All()
-          .Inverse()
-          .Table("StoreProduct");
-      }
-    }
+```c#
+public class ProductMap : ClassMap<Product>
+{
+  public ProductMap()
+  {
+    Id(x => x.Id);
+    Map(x => x.Name);
+    Map(x => x.Price);
+    HasManyToMany(x => x.StoresStockedIn)
+      .Cascade.All()
+      .Inverse()
+      .Table("StoreProduct");
+  }
+}
+```
 
 That's the <code>Product</code> mapped; in this case we've used only methods that we've already encountered. The <code>HasManyToMany</code> is setting up the other side of the bidirectional many-to-many relationship with <code>Store</code>.
 
@@ -265,79 +286,81 @@ That's the <code>Product</code> mapped; in this case we've used only methods tha
 
 In this section we'll initialise some data and output it to the console.
 
-    static void Main()
+```c#
+static void Main()
+{
+  var sessionFactory = CreateSessionFactory();
+
+  using (var session = sessionFactory.OpenSession())
+  {
+    using (var transaction = session.BeginTransaction())
     {
-      var sessionFactory = CreateSessionFactory();
-    
-      using (var session = sessionFactory.OpenSession())
+      // create a couple of Stores each with some Products and Employees
+      var barginBasin = new Store { Name = "Bargin Basin" };
+      var superMart = new Store { Name = "SuperMart" };
+
+      var potatoes = new Product { Name = "Potatoes", Price = 3.60 };
+      var fish = new Product { Name = "Fish", Price = 4.49 };
+      var milk = new Product { Name = "Milk", Price = 0.79 };
+      var bread = new Product { Name = "Bread", Price = 1.29 };
+      var cheese = new Product { Name = "Cheese", Price = 2.10 };
+      var waffles = new Product { Name = "Waffles", Price = 2.41 };
+
+      var daisy = new Employee { FirstName = "Daisy", LastName = "Harrison" };
+      var jack = new Employee { FirstName = "Jack", LastName = "Torrance" };
+      var sue = new Employee { FirstName = "Sue", LastName = "Walkters" };
+      var bill = new Employee { FirstName = "Bill", LastName = "Taft" };
+      var joan = new Employee { FirstName = "Joan", LastName = "Pope" };
+
+      // add products to the stores, there's some crossover in the products in each
+      // store, because the store-product relationship is many-to-many
+      AddProductsToStore(barginBasin, potatoes, fish, milk, bread, cheese);
+      AddProductsToStore(superMart, bread, cheese, waffles);
+
+      // add employees to the stores, this relationship is a one-to-many, so one
+      // employee can only work at one store at a time
+      AddEmployeesToStore(barginBasin, daisy, jack, sue);
+      AddEmployeesToStore(superMart, bill, joan);
+
+      // save both stores, this saves everything else via cascading
+      session.SaveOrUpdate(barginBasin);
+      session.SaveOrUpdate(superMart);
+
+      transaction.Commit();
+    }
+
+    // retreive all stores and display them
+    using (session.BeginTransaction())
+    {
+      var stores = session.CreateCriteria(typeof(Store))
+        .List<Store>();
+
+      foreach (var store in stores)
       {
-        using (var transaction = session.BeginTransaction())
-        {
-          // create a couple of Stores each with some Products and Employees
-          var barginBasin = new Store { Name = "Bargin Basin" };
-          var superMart = new Store { Name = "SuperMart" };
-    
-          var potatoes = new Product { Name = "Potatoes", Price = 3.60 };
-          var fish = new Product { Name = "Fish", Price = 4.49 };
-          var milk = new Product { Name = "Milk", Price = 0.79 };
-          var bread = new Product { Name = "Bread", Price = 1.29 };
-          var cheese = new Product { Name = "Cheese", Price = 2.10 };
-          var waffles = new Product { Name = "Waffles", Price = 2.41 };
-    
-          var daisy = new Employee { FirstName = "Daisy", LastName = "Harrison" };
-          var jack = new Employee { FirstName = "Jack", LastName = "Torrance" };
-          var sue = new Employee { FirstName = "Sue", LastName = "Walkters" };
-          var bill = new Employee { FirstName = "Bill", LastName = "Taft" };
-          var joan = new Employee { FirstName = "Joan", LastName = "Pope" };
-    
-          // add products to the stores, there's some crossover in the products in each
-          // store, because the store-product relationship is many-to-many
-          AddProductsToStore(barginBasin, potatoes, fish, milk, bread, cheese);
-          AddProductsToStore(superMart, bread, cheese, waffles);
-    
-          // add employees to the stores, this relationship is a one-to-many, so one
-          // employee can only work at one store at a time
-          AddEmployeesToStore(barginBasin, daisy, jack, sue);
-          AddEmployeesToStore(superMart, bill, joan);
-    
-          // save both stores, this saves everything else via cascading
-          session.SaveOrUpdate(barginBasin);
-          session.SaveOrUpdate(superMart);
-    
-          transaction.Commit();
-        }
-    
-        // retreive all stores and display them
-        using (session.BeginTransaction())
-        {
-          var stores = session.CreateCriteria(typeof(Store))
-            .List<Store>();
-    
-          foreach (var store in stores)
-          {
-            WriteStorePretty(store);
-          }
-        }
-    
-        Console.ReadKey();
+        WriteStorePretty(store);
       }
     }
-    
-    public static void AddProductsToStore(Store store, params Product[] products)
-    {
-      foreach (var product in products)
-      {
-        store.AddProduct(product);
-      }
-    }
-    
-    public static void AddEmployeesToStore(Store store, params Employee[] employees)
-    {
-      foreach (var employee in employees)
-      {
-        store.AddEmployee(employee);
-      }
-    }
+
+    Console.ReadKey();
+  }
+}
+
+public static void AddProductsToStore(Store store, params Product[] products)
+{
+  foreach (var product in products)
+  {
+    store.AddProduct(product);
+  }
+}
+
+public static void AddEmployeesToStore(Store store, params Employee[] employees)
+{
+  foreach (var employee in employees)
+  {
+    store.AddEmployee(employee);
+  }
+}
+```
 
 > For brevity, I've left out the definition of <code>WriteStorePretty</code> which simply calls <code>Console.Write</code> for the various relationships on a <code>Store</code> (but you can see it in the [full code](http://github.com/jagregory/fluent-nhibernate/blob/master/src/Examples.FirstProject/Program.cs)).
 
@@ -349,46 +372,54 @@ You won't be able to run this yet, because there's one thing left to do. We need
 
 Let's implement the <code>CreateSessionFactory</code> method.
 
-    private static ISessionFactory CreateSessionFactory()
-    {
-    
-    }
+```c#
+private static ISessionFactory CreateSessionFactory()
+{
+
+}
+```
 
 That's the method signature sorted, you'll note it's returning an NHibernate <code>ISessionFactory</code>. Now we're going to use the Fluent NHibernate <code>Fluently.Configure</code> API to configure our application. You can see more examples on this in the [[Fluent configuration]] wiki page. 
 
-    private static ISessionFactory CreateSessionFactory()
-    {
-      return Fluently.Configure()
-        .BuildSessionFactory();
-    }
+```c#
+private static ISessionFactory CreateSessionFactory()
+{
+  return Fluently.Configure()
+	.BuildSessionFactory();
+}
+```
 
 That's not quite right yet, we're creating a <code>SessionFactory</code>, but we haven't configured anything yet; so let's configure our database.
 
-    private static ISessionFactory CreateSessionFactory()
-    {
-      return Fluently.Configure()
-        .Database(
-          SQLiteConfiguration.Standard
-            .UsingFile("firstProject.db")
-        )
-        .BuildSessionFactory();
-    }
+```c#
+private static ISessionFactory CreateSessionFactory()
+{
+  return Fluently.Configure()
+	.Database(
+	  SQLiteConfiguration.Standard
+		.UsingFile("firstProject.db")
+	)
+	.BuildSessionFactory();
+}
+```
 
 There we go, we've specified that we're using a file-based SQLite database. You can learn more about the database configuration API in the [[Database configuration]] wiki page.
 
 Just one more thing to go, we need to supply NHibernate with the mappings we've created. To do that, we add a call to <code>Mappings</code> in our configuration.
 
-    private static ISessionFactory CreateSessionFactory()
-    {
-      return Fluently.Configure()
-        .Database(
-          SQLiteConfiguration.Standard
-            .UsingFile("firstProject.db")
-        )
-        .Mappings(m =>
-          m.FluentMappings.AddFromAssemblyOf<Program>())
-        .BuildSessionFactory();
-    }
+```c#
+private static ISessionFactory CreateSessionFactory()
+{
+  return Fluently.Configure()
+	.Database(
+	  SQLiteConfiguration.Standard
+		.UsingFile("firstProject.db")
+	)
+	.Mappings(m =>
+	  m.FluentMappings.AddFromAssemblyOf<Program>())
+	.BuildSessionFactory();
+}
+```
 
 That's it; that's your application configured!
 
@@ -421,29 +452,31 @@ There you go; that's your first Fluent NHibernate project created and running!
 
 If you haven't manually created the schema for this application, then it will fail on the first time you run it. There's something you can do about that, but it needs to be done directly against the NHibernate <code>Configuration</code> object; we can do that using the <code>ExposeConfiguration</code> method. Combine that call with a method to generate the schema, then you're able to create your schema at runtime.
 
-    private static ISessionFactory CreateSessionFactory()
-    {
-      return Fluently.Configure()
-        .Database(
-          SQLiteConfiguration.Standard
-            .UsingFile("firstProject.db")
-        )
-        .Mappings(m =>
-          m.FluentMappings.AddFromAssemblyOf<Program>())
-        .ExposeConfiguration(BuildSchema)
-        .BuildSessionFactory();
-    }
-    
-    private static void BuildSchema(Configuration config)
-    {
-      // delete the existing db on each run
-      if (File.Exists(DbFile))
-        File.Delete(DbFile);
-    
-      // this NHibernate tool takes a configuration (with mapping info in)
-      // and exports a database schema from it
-      new SchemaExport(config)
-        .Create(false, true);
-    }
+```c#
+private static ISessionFactory CreateSessionFactory()
+{
+  return Fluently.Configure()
+	.Database(
+	  SQLiteConfiguration.Standard
+		.UsingFile("firstProject.db")
+	)
+	.Mappings(m =>
+	  m.FluentMappings.AddFromAssemblyOf<Program>())
+	.ExposeConfiguration(BuildSchema)
+	.BuildSessionFactory();
+}
+
+private static void BuildSchema(Configuration config)
+{
+  // delete the existing db on each run
+  if (File.Exists(DbFile))
+	File.Delete(DbFile);
+
+  // this NHibernate tool takes a configuration (with mapping info in)
+  // and exports a database schema from it
+  new SchemaExport(config)
+	.Create(false, true);
+}
+```
 
 You can read more about this in the [[Fluent configuration]] wiki page.
