@@ -13,7 +13,7 @@ Fluent NHibernate is external to the [NHibernate Core](http://nhforge.org/media/
 
 # Background
 
-[NHibernate](http://nhibernate.info/) is an [Object Relational Mapping](http://en.wikipedia.org/wiki/Object-relational_mapping) framework, which (as ORM states) maps between relational data and objects. It defines its mappings in an XML format called HBM, each class has a corresponding HBM XML file that maps it to a particular structure in the database. It's these mapping files that [Fluent NHibernate](http://fluentnhibernate.org) provides a replacement for.
+[NHibernate](http://nhibernate.info/) is an [Object Relational Mapping](http://en.wikipedia.org/wiki/Object-relational_mapping) framework, which (as ORM states) maps between relational data and objects. It defines its mappings in an XML format called HBM, each class has a corresponding HBM XML file that maps it to a particular structure in the database. It's these mapping files that **Fluent NHibernate** provides a replacement for.
 
 **Why replace HBM.XML?** While the separation of code and XML is nice, it can lead to several undesirable situations.
 

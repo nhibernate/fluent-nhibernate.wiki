@@ -1,4 +1,4 @@
-You've reached the official Wiki for [Fluent NHibernate](http://fluentnhibernate.org).
+You've reached the official Wiki for **Fluent NHibernate**.
 
 Fluent NHibernate offers an alternative to NHibernate's standard XML mapping files. Rather than writing XML documents, you write mappings in strongly typed C# code. This allows for easy refactoring, improved readability and more concise code.
 

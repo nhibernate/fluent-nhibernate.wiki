@@ -3,8 +3,8 @@ Below are the changes that make up our 1.2 release. This release is primarily a 
 # Significant changes
 
   * Upgraded to NHibernate 3.1 [239cc5](http://github.com/jagregory/fluent-nhibernate/commit/239cc587e2122aac1c18f29415038c56facc1a3b)
-  * [Auto-detect access strategies](http://wiki.fluentnhibernate.org/Fluent_mapping#Access_strategies) [91b6b5](http://github.com/jagregory/fluent-nhibernate/commit/91b6b509e69af2e5b75e5d4f7b60ee0c3937509f)
-  * [Auto-detect collection type for IEnumerable collections](http://wiki.fluentnhibernate.org/Fluent_mapping#Collection_types) [91b6b5](http://github.com/jagregory/fluent-nhibernate/commit/91b6b509e69af2e5b75e5d4f7b60ee0c3937509f)
+  * [Auto-detect access strategies](./Fluent_mapping#Access_strategies) [91b6b5](http://github.com/jagregory/fluent-nhibernate/commit/91b6b509e69af2e5b75e5d4f7b60ee0c3937509f)
+  * [Auto-detect collection type for IEnumerable collections](./Fluent_mapping#Collection_types) [91b6b5](http://github.com/jagregory/fluent-nhibernate/commit/91b6b509e69af2e5b75e5d4f7b60ee0c3937509f)
   * Added basic diagnostics [8c7ad8](http://github.com/jagregory/fluent-nhibernate/commit/8c7ad8d3887d7c5146a8982e06e9062986bf15e4)
 
 # General
