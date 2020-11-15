@@ -128,4 +128,4 @@ If you're using automapping, the conventions used to be mixed up together with t
 
 = Attribute based conventions =
 
-If you were using the <code>ForAttribute<T></code> method, then you can inherit from the `AttributePropertyConvention` base-class.
+If you were using the <code>ForAttribute<T></code> method, then you can inherit from the <code>AttributePropertyConvention</code> base-class.
