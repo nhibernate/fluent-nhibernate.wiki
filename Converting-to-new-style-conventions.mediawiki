@@ -80,7 +80,8 @@ Now you'd implement an IIdConvention which allows you to alter the actual Id map
     {
       public void Apply(IIdentityInstance instance)
       {
-        instance.Column(instance.EntityType.Name + "Id");
+                
+
       }
     }
 
