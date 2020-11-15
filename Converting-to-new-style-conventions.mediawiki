@@ -73,7 +73,7 @@ You used to write the following to override the primary key naming to be TableNa
     .WithConvention(c =>
       c.GetPrimaryKeyName = type => type.Name + "Id");
 
-Now you'd implement an IIdConvention which allows you to alter the actual Id mapping itself.
+Now you'd implement an <code>IIdConvention</code> which allows you to alter the actual Id mapping itself.
 
   public class PrimaryKeyNamingConvention : IIdConvention
   {
@@ -96,7 +96,6 @@ You used to write the following to override the table name used for many-to-many
       c.GetManyToManyTableName = (child, parent) => child.Name + "To" + parent.Name);
 
 Now you'd derive from the ManyToManyTableNameConvention which already has all the logic created for setting the other side of bi-directional relationships, and knows not to overwrite the table names if one already is set.
-
 
   public class CustomManyToManyTableNameConvention : ManyToManyTableNameConvention
   {
