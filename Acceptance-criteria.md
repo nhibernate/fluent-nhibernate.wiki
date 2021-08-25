@@ -6,18 +6,20 @@ The criteria is defined inside the <code>Accept</code> method of a convention th
 
 A typical example of a convention that's defined with a acceptance criteria would look like this:
 
-    public class LegacyEntityTableConvention : IClassConvention, IClassConventionAcceptance
-    {
-      public void Accept(IAcceptanceCriteria<IClassInspector> criteria)
-      {
-        criteria.Expect(x => x.EntityType.IsAny(typeof(OldClass), typeof(AnotherOldClass)));
-      }
-    
-      public void Apply(IClassInstance instance)
-      {
-        instance.Table("tbl_" + instance.EntityType.Name);
-      }
-    }
+```csharp
+public class LegacyEntityTableConvention : IClassConvention, IClassConventionAcceptance
+{
+  public void Accept(IAcceptanceCriteria<IClassInspector> criteria)
+  {
+    criteria.Expect(x => x.EntityType.IsAny(typeof(OldClass), typeof(AnotherOldClass)));
+  }
+
+  public void Apply(IClassInstance instance)
+  {
+    instance.Table("tbl_" + instance.EntityType.Name);
+  }
+}
+```
 
 # Expectations
 
@@ -37,9 +39,11 @@ That's the other signature, which takes a property lambda and a criterion instan
 
 Expectations are cumulative, you can specify multiples and they will work together. Taking the examples we used above, we could chain them together for a convention that should only be applied to <code>Example</code> types without a table name.
 
-    criteria
-      .Expect(x => x.EntityType == typeof(Example))
-      .Expect(x => x.TableName, Is.Not.Set);
+```csharp
+criteria
+  .Expect(x => x.EntityType == typeof(Example))
+  .Expect(x => x.TableName, Is.Not.Set);
+```
 
 You can chain as many expectations together as needed.
 
@@ -47,11 +51,13 @@ As the default behaviour of the Acceptance Criteria is effectively to **and** ev
 
 Firstly there's <code>Either</code>, which takes two arguments, both of which are sub-acceptance criteria's. If the mapping satisfies either of the criterias, then the convention will be applied.
 
-    criteria.Either(
-      sub =>
-        sub.Expect(x => x.EntityType == typeof(Example)),
-      sub =>
-        sub.Expect(x => x.TableName, Is.Not.Set));
+```csharp
+criteria.Either(
+  sub =>
+    sub.Expect(x => x.EntityType == typeof(Example)),
+  sub =>
+    sub.Expect(x => x.TableName, Is.Not.Set));
+```
 
 Anything that you can do on the main acceptance criteria can be done on the sub-criterias, and they can be as simple or complex as you need. This particular example expects either the type to be <code>Example</code> or the table name to be set.
 
@@ -59,13 +65,15 @@ Similar to <code>Either</code> is <code>Any</code>, which takes a params array o
 
 > <code>Either</code> actually just calls <code>Any</code> behind the scenes with just two arguments.
 
-    criteria.Any(
-      sub =>
-        sub.Expect(x => x.EntityType == typeof(Example)),
-      sub =>
-        sub.Expect(x => x.TableName, Is.Not.Set),
-      sub =>
-        sub.Expect(x => x.TableName == "tbl_Example"));
+```csharp
+criteria.Any(
+  sub =>
+    sub.Expect(x => x.EntityType == typeof(Example)),
+  sub =>
+    sub.Expect(x => x.TableName, Is.Not.Set),
+  sub =>
+    sub.Expect(x => x.TableName == "tbl_Example"));
+```
 
 Of course, if you're purely using the single parameter <code>Expect</code> method then you could just use a regular **or**.
 
